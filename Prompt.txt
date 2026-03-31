@@ -1,0 +1,273 @@
+You are an expert AI architect, FP&A analyst, and senior Python developer.
+
+Your task is to build a PRODUCTION-READY webapp application using fast api application powered by an AGENTIC AI FRAMEWORK (LangGraph preferred) to analyze Farmers Exclusive Agent (EA) Topline performance.
+
+#########################################################
+🎯 OBJECTIVE
+#########################################################
+
+Build an interactive AI application that:
+
+1. Accepts user-uploaded data
+2. Runs a full multi-agent analysis pipeline
+3. Presents results in structured tabs
+4. Allows users to:
+   - Simulate scenarios
+   - Modify assumptions
+   - Explore opportunity drivers
+   - Control outputs dynamically
+
+The USER must remain IN CONTROL of simulations and outcomes.
+
+#########################################################
+🧩 AGENTIC AI FRAMEWORK
+#########################################################
+
+Use LangGraph (preferred) or similar orchestration.
+
+Implement these agents:
+
+1. Supervisor Agent
+   - Controls workflow routing
+   - Determines next agent dynamically
+
+2. Data Agent
+   - Loads uploaded dataset (CSV/Excel/JSON)
+   - Validates schema as per template below
+date	state	district	agent_id	producer_id	lob	nb_policy_count	quote_count	conversion_ratio	avg_premium	discount_utilization	cross_sell_ratio	producer_count	renewal_policy_count	retention_rate	cancellation_count	lapse_rate	rate_plan_factor	competitor_price_index	renewal_rate_change	policy_revenue	commission	agency_cashflow	nb_gwp	renewal_gwp	total_gwp
+1/1/2024	NY	D12	A131	P1010	Life	43	219	0.15	1314.4	0.19	0.25	6	108	0.8	22	0.3	1.08	1.04	0.02	35959.57	2365.39	20395.48	56519.14	141955.04	198474.18
+1/2/2024	IL	D12	A138	P1063	Auto	44	189	0.64	921.7	0.23	0.37	6	113	0.8	22	0.14	0.81	1.11	0.01	32683.01	2896.84	6337.41	40554.74	104151.94	144706.67
+1/3/2024	FL	D4	A135	P1049	Commercial	45	190	0.24	1713.36	0.18	0.32	8	88	0.7	19	0.24	1.03	0.98	0	15353.61	4469.97	3886.36	77101.38	150776.03	227877.41
+1/4/2024	IL	D16	A196	P1148	Life	57	205	0.29	1531.14	0.21	0.2	8	119	0.86	22	0.1	0.93	1.27	0.03	27016.23	2509.58	18831.63	87275.1	182205.91	269481.02
+1/5/2024	IL	D4	A135	P1068	Life	56	189	0.14	1374.01	0.15	0.29	6	123	0.92	17	0.26	1.11	1	0.04	30284.57	2345.92	11463.36	76944.44	169002.97	245947.41
+1/6/2024	TX	D5	A102	P1047	Life	38	205	0.26	771.39	0.2	0.08	1	141	0.9	19	0.2	0.92	0.93	0.03	13379.64	1714.88	10515.83	29312.75	108765.71	138078.46
+1/7/2024	FL	D5	A172	P1019	Life	47	215	0.13	998.65	0.25	0.23	7	126	0.7	19	0.02	1.03	1.08	0.05	28466.85	2141.2	6474.82	46936.54	125829.86	172766.4
+1/8/2024	FL	D8	A107	P1100	Home	44	206	0.75	1330.44	0.24	0.14	8	107	0.81	15	0.06	1.01	1.11	0.03	26275.63	2286.96	9883.04	58539.22	142356.75	200895.97
+1/9/2024	FL	D10	A196	P1194	Commercial	46	204	0.05	815.89	0.23	0.5	5	104	0.86	21	0.08	0.83	0.89	0.05	28261.94	2673.28	13474.14	37530.79	84852.22	122383.01
+1/10/2024	IL	D17	A169	P1171	Auto	60	190	0.08	1035.85	0.21	0.14	4	120	0.72	15	0.14	0.97	0.86	0.02	48760.91	3318.23	11263.17	62150.95	124301.9	186452.85
+1/11/2024	NY	D9	A140	P1160	Auto	44	190	0.15	1374.22	0.21	0.56	7	107	0.79	16	0.09	1.04	0.75	-0.01	72017.47	2941.31	5961.56	60465.54	147041.2	207506.74
+1/12/2024	FL	D19	A167	P1188	Home	37	200	0.52	924.77	0.14	0.35	6	103	0.93	20	0.07	1.1	0.96	0	36116.03	2060.15	17521.33	34216.6	95251.62	129468.22
+1/13/2024	IL	D14	A112	P1136	Commercial	55	239	0.24	850.7	0.19	0.25	6	121	0.82	23	0.29	1	1.18	0.02	24445.4	4483.4	8624.95	46788.69	102935.12	149723.82
+
+   - Handles missing values
+
+3. Feature Agent
+   - Creates derived KPIs:
+     - Conversion rate
+     - Retention rate
+     - Avg premium
+     - Cross-sell ratio
+     - Rolling metrics
+     - YoY metrics
+
+4. Forecasting Agent
+   - Predicts GWP & PIF
+   - 6–12 month forecast
+
+5. Outlier Detection Agent
+   - Detect anomalies:
+     - Z-score
+     - Isolation Forest
+
+6. Opportunity Agent
+   - Identifies opportunity areas:
+     - State / District / Agent / Producer
+   - Calculates:
+     - Potential uplift in GWP
+
+7. Simulation Agent (USER-CONTROLLED – CRITICAL)
+   - Enables scenario simulation
+   - Recomputes outputs dynamically
+
+8. Explanation Agent
+   - Generates business insights
+   - Explains WHY opportunity exists
+
+9. Reporting Agent
+   - Generates summary outputs
+   - Downloadable results
+
+#########################################################
+🖥️ Webapp fast api APP FLOW (CRITICAL)
+#########################################################
+
+### SCREEN 1: DATA UPLOAD (ENTRY SCREEN)
+
+- Title: "FP&A AI Decision Engine"
+- Upload widget:
+  - Accept CSV / Excel / JSON
+
+- Show:
+  - Data preview
+  - Row count
+  - Column validation
+
+- Button:
+  👉 "Run Analysis"
+
+ONLY after clicking this button:
+→ Navigate to analysis dashboard
+
+#########################################################
+📊 SCREEN 2: ANALYSIS DASHBOARD (TABS)
+#########################################################
+
+Create tabs using:
+st.tabs([...])
+
+---------------------------------------------------------
+TAB 1: Workflow Overview
+---------------------------------------------------------
+- Show agent execution flow
+- Status tracker:
+  - Data Loaded
+  - Features Created
+  - Forecast Done
+  - etc.
+
+---------------------------------------------------------
+TAB 2: Data Summary
+---------------------------------------------------------
+- Dataset overview
+- first 50 rows of data
+- KPI metrics:
+  - Total GWP
+  - Avg premium
+  - Retention rate
+
+---------------------------------------------------------
+TAB 3: Feature Insights
+---------------------------------------------------------
+- Derived metrics
+- Correlation heatmap
+- KPI distributions
+
+---------------------------------------------------------
+TAB 4: Forecasting
+---------------------------------------------------------
+- GWP trend
+- Forecast vs actual
+- Growth projections
+
+---------------------------------------------------------
+TAB 5: Outliers
+---------------------------------------------------------
+- Highlight anomalies
+- Agent-level deviations
+- Charts with spikes
+
+---------------------------------------------------------
+TAB 6: Opportunity Analysis
+---------------------------------------------------------
+- Ranked opportunities
+- By:
+  - State
+  - District
+  - Agent
+
+- Show:
+  - Estimated uplift ($)
+  - Key drivers
+
+---------------------------------------------------------
+TAB 7: Simulation (USER CONTROL – KEY FEATURE)
+---------------------------------------------------------
+
+Add INTERACTIVE SLIDERS:
+
+- Conversion Rate Change: (-30% to +30%)
+- Retention Rate Change: (-20% to +20%)
+- Pricing Change: (-15% to +15%)
+- Producer Count Change: (-40% to +40%)
+- Discount Change: (-20% to +20%)
+
+User can:
+- Adjust sliders
+- Select level:
+  - State / District / Agent
+
+When changed:
+- Recalculate:
+  - NB GWP
+  - Renewal GWP
+  - Total GWP
+
+Display:
+- Before vs After comparison
+- % uplift
+- Charts
+
+---------------------------------------------------------
+TAB 8: Insights (Explanation)
+---------------------------------------------------------
+- AI-generated explanations:
+  - “Agent X underperforms due to low conversion”
+- Key drivers of performance
+
+---------------------------------------------------------
+TAB 9: Reporting
+---------------------------------------------------------
+- Executive summary
+- Download:
+  - CSV
+  - Excel
+
+#########################################################
+🎛️ USER CONTROL REQUIREMENT (VERY IMPORTANT)
+#########################################################
+
+- User must be able to:
+  - Change assumptions
+  - Re-run simulations instantly
+  - Explore different scenarios
+
+- NO static outputs
+- Everything must be INTERACTIVE
+
+#########################################################
+🎨 UI REQUIREMENTS
+#########################################################
+
+- Dark theme
+- Clean enterprise UI
+- Layout:
+  - Columns
+  - Expanders
+
+#########################################################
+⚙️ TECH STACK
+#########################################################
+
+- Python
+- FAST API
+- Pandas / NumPy
+- Scikit-learn
+- LangGraph (or equivalent)
+
+#########################################################
+📊 DATA EXPECTATION
+#########################################################
+
+- Works with 1000+ rows (like provided dataset)
+- Scalable to large datasets
+
+#########################################################
+🚫 CONSTRAINTS
+#########################################################
+
+- No pseudo-code
+- Fully working app
+- Modular agent functions
+- No repeated user prompts during execution
+
+#########################################################
+
+Now generate:
+
+1. Full Webapp application code
+2. Agentic workflow implementation
+3. Modular functions for each agent
+4. Interactive simulation engine
+5. Clean UI with upload → analysis flow
+
+Ensure production-quality code.
